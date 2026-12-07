@@ -8,7 +8,7 @@ from sqlalchemy import text
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from scripts.db import get_engine
+from scripts.db import PROJECT_ROOT, execute_sql_file, get_engine
 
 logging.basicConfig(
     level=logging.INFO,
@@ -169,18 +169,60 @@ def build_transfer_mapping() -> pd.DataFrame:
     return mapping_df
 
 
+def run_silver_audit_sql() -> None:
+    engine = get_engine()
+    sql_path = PROJECT_ROOT / "sql" / "02_silver_audit.sql"
+    execute_sql_file(engine, sql_path)
+    logger.info("Executed %s (silver.kuitansi_audit, silver.pelunasan_enriched)", sql_path.name)
+
+
 def transform_silver() -> None:
     build_transfer_mapping()
+    run_silver_audit_sql()
 
 
 if __name__ == "__main__":
-    df = build_transfer_mapping()
-    print("\nStatus breakdown:")
-    print(df["status"].value_counts().to_string())
-    multi_refs = df[df["urutan_invoice"] > 1]["no_ref"].unique()
-    print(f"\nMulti-invoice transfers ({len(multi_refs)} unique no_ref):")
-    print(
-        df[df["no_ref"].isin(multi_refs)][
-            ["no_ref", "urutan_invoice", "teks_invoice_asli", "no_invoice_standar", "status"]
-        ].to_string(index=False)
+    transform_silver()
+    engine = get_engine()
+
+    kuitansi_summary = pd.read_sql(
+        """
+        SELECT
+            COALESCE(dibatalkan_oleh, '-') AS user_id,
+            COUNT(*) FILTER (WHERE is_void_unauthorized) AS void_unauthorized,
+            COUNT(*) FILTER (WHERE is_skimming_suspect) AS skimming_suspect,
+            COALESCE(SUM(jumlah) FILTER (WHERE is_skimming_suspect), 0) AS skimming_nilai
+        FROM silver.kuitansi_audit
+        WHERE is_void_unauthorized OR is_skimming_suspect
+        GROUP BY COALESCE(dibatalkan_oleh, '-')
+        ORDER BY user_id
+        """,
+        engine,
     )
+    pelunasan_summary = pd.read_sql(
+        """
+        SELECT
+            user_id,
+            COUNT(*) AS total_alokasi,
+            COUNT(*) FILTER (WHERE is_outside_working_hours) AS outside_hours,
+            COUNT(*) FILTER (WHERE is_unapproved_writeoff) AS unapproved_writeoff,
+            COUNT(*) FILTER (WHERE is_lapping_suspect) AS lapping_suspect
+        FROM silver.pelunasan_enriched
+        GROUP BY user_id
+        ORDER BY user_id
+        """,
+        engine,
+    )
+    dup_check = pd.read_sql(
+        """
+        SELECT COUNT(*) AS total_rows, COUNT(DISTINCT id_alokasi) AS unique_alokasi
+        FROM silver.pelunasan_enriched
+        """,
+        engine,
+    )
+    print("\n--- silver.pelunasan_enriched deduplication check ---")
+    print(dup_check.to_string(index=False))
+    print("\n--- silver.kuitansi_audit violations ---")
+    print(kuitansi_summary.to_string(index=False))
+    print("\n--- silver.pelunasan_enriched flags by user_id ---")
+    print(pelunasan_summary.to_string(index=False))
