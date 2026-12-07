@@ -1,0 +1,44 @@
+# Local environment and secrets
+.env
+config/config.yaml
+
+# Python artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Docker and Airflow runtime state
+logs/
+pgdata/
+airflow_data/
+*.db
+
+# Source workbook and local scratch files
+Dataset_DQ_Niaga.xlsx
+portfolio_prompt_and_tickets.md
+
+# AI assistant files and folders
+.agents/
+.agent/
+.claude/
+.cursor/
+.cursorrules
+.gemini/
+.antigravity/
+.windsurf/
+.aider*
+.copilot*
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+COPILOT.md
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

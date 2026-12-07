@@ -1,0 +1,7 @@
+User_ID,Nama,Jabatan,Tugas
+FIN-01,Hendra Ricardoson,Supervisor Keuangan,Menyetujui penyesuaian piutang & review rekonsiliasi bank
+ADM-AR01,Rinai Marlinawan,Admin Piutang (AR),Input alokasi pelunasan transfer & tunai di ERP
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),Input alokasi pelunasan transfer & tunai di ERP
+KSR-01,Siti Nurhaliawati,Kasir,"Menerima setoran kolektor, mengelola register kuitansi, setor tunai ke bank"
+KOL-01,William Sukandar,Kolektor Lapangan,"Menagih & menerima pembayaran tunai pelanggan, menerbitkan kuitansi"
+KOL-02,Reviana Permanawati,Kolektor Lapangan,"Menagih & menerima pembayaran tunai pelanggan, menerbitkan kuitansi"

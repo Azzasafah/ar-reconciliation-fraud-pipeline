@@ -1,0 +1,22 @@
+paths:
+  raw_data_dir: data/raw
+  gold_export_dir: data/gold_export
+  sql_dir: sql
+
+database:
+  host: localhost
+  port: 5439
+  name: ar_warehouse
+  user: ar_admin
+  password: change_me_local_dev
+
+audit_policies:
+  # Policy #2: only FIN-01 may approve write-offs outside standard bank fee
+  allowed_writeoff_approver: FIN-01
+  standard_transfer_fee_idr: 6500
+  standard_transfer_fee_ref: Biaya transfer
+  # Policy #3: only KSR-01 may authorize receipt VOID
+  allowed_void_approver: KSR-01
+  # Policy #5: permitted ERP posting hours (inclusive)
+  working_hours_start: "08:00"
+  working_hours_end: "17:00"

@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ar_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ar_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ar_local_dev_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-ar_warehouse}
+    ports:
+      - "${POSTGRES_PORT:-5439}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/00_init_schemas.sql:/docker-entrypoint-initdb.d/00_init_schemas.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ar_admin} -d ${POSTGRES_DB:-ar_warehouse}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    container_name: ar_airflow
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      PYTHONPATH: /opt/airflow
+      # Inside Docker network, Postgres is reachable via service name and internal port 5432
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-ar_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ar_local_dev_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-ar_warehouse}
+      _AIRFLOW_WWW_USER_USERNAME: ${_AIRFLOW_WWW_USER_USERNAME:-admin}
+      _AIRFLOW_WWW_USER_PASSWORD: ${_AIRFLOW_WWW_USER_PASSWORD:-admin}
+    ports:
+      - "${AIRFLOW_PORT:-8089}:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./scripts:/opt/airflow/scripts
+      - ./sql:/opt/airflow/sql
+      - ./data:/opt/airflow/data
+      - ./config:/opt/airflow/config
+      - ./tests:/opt/airflow/tests
+    command: >
+      bash -c "
+      airflow db migrate &&
+      airflow users create --username $${_AIRFLOW_WWW_USER_USERNAME} --password $${_AIRFLOW_WWW_USER_PASSWORD} --firstname Admin --lastname User --role Admin --email admin@example.com || true;
+      airflow scheduler &
+      exec airflow webserver
+      "
+
+volumes:
+  pgdata:
