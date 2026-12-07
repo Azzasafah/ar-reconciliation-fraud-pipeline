@@ -1,0 +1,23 @@
+user_id,nama,jabatan,jam_input,kategori_jam,jumlah_transaksi,total_nilai,jumlah_fraud
+ADM-AR01,Rinai Marlinawan,Admin Piutang (AR),8,Jam Kerja (08:00-17:00),7,139243000.0,0
+ADM-AR01,Rinai Marlinawan,Admin Piutang (AR),9,Jam Kerja (08:00-17:00),18,334541000.0,0
+ADM-AR01,Rinai Marlinawan,Admin Piutang (AR),10,Jam Kerja (08:00-17:00),13,188785000.0,0
+ADM-AR01,Rinai Marlinawan,Admin Piutang (AR),11,Jam Kerja (08:00-17:00),9,206225000.0,0
+ADM-AR01,Rinai Marlinawan,Admin Piutang (AR),12,Jam Kerja (08:00-17:00),16,263994000.0,0
+ADM-AR01,Rinai Marlinawan,Admin Piutang (AR),13,Jam Kerja (08:00-17:00),13,203310000.0,0
+ADM-AR01,Rinai Marlinawan,Admin Piutang (AR),14,Jam Kerja (08:00-17:00),14,325536000.0,0
+ADM-AR01,Rinai Marlinawan,Admin Piutang (AR),15,Jam Kerja (08:00-17:00),14,225615000.0,0
+ADM-AR01,Rinai Marlinawan,Admin Piutang (AR),16,Jam Kerja (08:00-17:00),11,143797000.0,0
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),8,Jam Kerja (08:00-17:00),14,409639000.0,0
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),9,Jam Kerja (08:00-17:00),11,268625000.0,0
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),10,Jam Kerja (08:00-17:00),16,242608000.0,0
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),11,Jam Kerja (08:00-17:00),9,146960000.0,0
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),12,Jam Kerja (08:00-17:00),17,274128000.0,0
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),13,Jam Kerja (08:00-17:00),19,315394000.0,0
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),14,Jam Kerja (08:00-17:00),10,189745000.0,0
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),15,Jam Kerja (08:00-17:00),17,200311000.0,0
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),16,Jam Kerja (08:00-17:00),17,317307000.0,0
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),18,Di Luar Jam Kerja,4,86548000.0,2
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),19,Di Luar Jam Kerja,4,21785000.0,3
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),20,Di Luar Jam Kerja,6,87625000.0,4
+ADM-AR02,Deddieh Saputrawan,Admin Piutang (AR),21,Di Luar Jam Kerja,8,137020000.0,4
